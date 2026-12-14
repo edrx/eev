@@ -19,7 +19,7 @@
 ;;
 ;; Author:     Eduardo Ochs <eduardoochs@gmail.com>
 ;; Maintainer: Eduardo Ochs <eduardoochs@gmail.com>
-;; Version:    20260915
+;; Version:    20261017
 ;; Keywords:   e-scripts
 ;;
 ;; Latest version: <http://anggtwu.net/eev-current/eev-elinks.el>
@@ -1253,6 +1253,8 @@ See: (find-pdf-like-intro)
       (,find-ctext ,page ,kill)
       (,find-cpage (+ ,offset ,page-) ,kill)
       (,find-ctext (+ ,offset ,page-) ,kill)
+      ""
+      (setq ee-page-offset ,offset)
       ""
       (code-pdf-page ,c ,fname)
       (code-pdf-text ,c ,fname ,offset)

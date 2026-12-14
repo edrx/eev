@@ -1589,6 +1589,8 @@ false. These variables are set by `find-eww'."
 ;;   (find-available      "bash")
 ;;   (find-grep-status    "bash")
 ;;   (find-grep-available "bash")
+;; See:
+;;   (find-eev "eev-wrap.el" "eewrap-debian")
 ;;
 ;; Note that these links are all equivalent:
 ;;   (find-status                                    "bash")

@@ -19,7 +19,7 @@
 ;;
 ;; Author:     Eduardo Ochs <eduardoochs@gmail.com>
 ;; Maintainer: Eduardo Ochs <eduardoochs@gmail.com>
-;; Version:    20260126
+;; Version:    20261213
 ;; Keywords:   e-scripts
 ;;
 ;; Latest version: <http://anggtwu.net/eev-current/eev-videolinks.el>
@@ -90,6 +90,8 @@
 ;;   «.eev2025»				(to "eev2025")
 ;;   «.2025badly»			(to "2025badly")
 ;;   «.2026lpp»				(to "2026lpp")
+;;   «.2026fph»				(to "2026fph")
+;;   «.eev2026»				(to "eev2026")
 ;; «.ee-1stclassvideos-field»		(to "ee-1stclassvideos-field")
 ;; «.second-class-videos»		(to "second-class-videos")
 ;;   «.code-eevvideo»			(to "code-eevvideo")
@@ -1076,6 +1078,35 @@ of the videos and play them with mpv. Compare with
      :length  "1:04:44"
      :subs    ".vtt"
      :comment "A video in Portuguese about Mathematics Education.")
+    ;;
+    ;; «2026fph»  (to ".2026fph")
+    ;; Play: (find-2026fphvideo "0:00")
+    ;; Subs: (find-2026fphlsubs "0:00")
+    ("2026fph"
+     :title "Ferramentas para Historinhas"
+     :mp4   "http://anggtwu.net/eev-videos/2026-ferramentas-para-historinhas.mp4"
+     :yt    "http://www.youtube.com/watch?v=OmSu-Cxx08g"
+     :page  "http://anggtwu.net/2026-ferramentas-para-historinhas.html"
+     :hsubs "http://anggtwu.net/2026-ferramentas-para-historinhas.html#0:02"
+     :lang  "portuguese"
+     :date    "2026oct30"
+     :length  "1:01:17"
+     :subs    ".vtt"
+     :comment "A presentation about techniques for concise stories (in Portuguese)")
+    ;;
+    ;; «eev2026»  (to ".eev2026")
+    ;; Play: (find-eev2026video "0:00")
+    ;; Subs: (find-eev2026hsubs "0:00")
+    ("eev2026"
+     :title "A (sort of) REPL for learning SVG (eev @ emacsconf 2026)"
+     :mp4   "http://anggtwu.net/eev-videos/emacsconf2026.mp4"
+     :yt    "http://www.youtube.com/watch?v=FkD_dFGhv7Q"
+     :page  "http://anggtwu.net/2026-eepitch-svg.html"
+     :hsubs "http://anggtwu.net/emacsconf2026.html#0:00"
+     :date    "2026dec12"
+     :length  "19:03"
+     :subs    ".vtt"
+     :comment "This was mostly about \"users\", modes of socialization, and LLMs.")
     ))
 
 

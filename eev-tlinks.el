@@ -961,22 +961,37 @@ dpkg-query --search {pkgname}
 
 ;; «find-pacman-links»  (to ".find-pacman-links")
 ;; Skel: (find-find-links-links-new "pacman" "pkg" "")
-;; Test: (find-pacman-links)
+;; Tests: (find-pacman-links)
+;;        (find-pacman-links "bin/lynx")
+;;        (find-pacman-links "lynx")
 ;;
 (defun find-pacman-links (&optional pkg &rest pos-spec-list)
 "Visit a temporary buffer containing hyperlinks for pacman."
   (interactive)
   (setq pkg (or pkg "{pkg}"))
   (apply
-   'find-elinks
+   'find-elinks-sh
    `((find-pacman-links ,pkg ,@pos-spec-list)
      ;; Convention: the first sexp always regenerates the buffer.
      (find-efunction 'find-pacman-links)
      ""
      ,(ee-template0 "\
-# https://archlinux.org/packages/?sort=&q={pkg}&maintainer=&flagged=
 # https://archlinux.org/packages/extra/x86_64/{pkg}/
 # https://archlinux.org/packages/extra/x86_64/{pkg}/files/
+# https://archlinux.org/packages/?sort=&q={pkg}&maintainer=&flagged=
+# https://archlinux.org/packages/
+# https://en.wikipedia.org/wiki/Arch_Linux#Pacman
+# https://pacman.archlinux.page/pacman.8.html
+# (find-man \"8 pacman\")
+# (find-sh \"pacman -Q --help\")
+# (find-sh \"pacman -S --help\")
+# (find-sh \"pacman -S --help\" \"-s, --search\" \"search remote repositories\")
+# (find-sh \"pacman -F --help\")
+
+# (find-sh \"pacman --info {pkg}\")
+# (find-sh \"pacman --list {pkg}\")
+# (find-sh \"pacman -F {pkg}\")
+# (find-sh \"pacman -Ss {pkg}\")
 
  (eepitch-shell)
  (eepitch-kill)
@@ -6704,6 +6719,7 @@ git push
 (defun ee-minipaste-find-wgets (baseurl fname)
   "An internal function used by `find-githubio-links' and Minipaste."
   (ee-template0 "\
+# {baseurl}{fname}
 # (find-wget \"{baseurl}{fname}\")
 # (find-wgeta \"{baseurl}{fname}\")
 # (find-wget-elisp \"{baseurl}{fname}\")
